@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38">
+  <defs>
+    <linearGradient id="nav-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D7A4F" />
+      <stop offset="50%" stop-color="#1F5E3A" />
+      <stop offset="100%" stop-color="#1B4D30" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="37" height="37" rx="10" fill="url(#nav-grad)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1" />
+  <text x="19" y="24" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.5" fill="white" text-anchor="middle">LG</text>
+  <circle cx="30" cy="8" r="4" fill="#D4AD3C" />
+</svg>

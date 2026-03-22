@@ -1,0 +1,86 @@
+/* ===== PLANNING SECTION — NUMBERED STEPS ===== */
+.planning-section {
+  background: var(--green-900); color: white;
+  position: relative; overflow: hidden;
+}
+
+.planning-section::before {
+  content: ''; position: absolute; top: -200px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(212, 173, 60, 0.08) 0%, transparent 70%);
+  border-radius: 50%; pointer-events: none;
+}
+
+.planning-section .section-label { color: var(--gold-400); }
+.planning-section .section-label::before { background: var(--gold-400); }
+.planning-section .section-title { color: white; }
+.planning-section .section-title .accent { color: var(--gold-400); }
+.planning-section .section-desc { color: rgba(255, 255, 255, 0.5); }
+
+.planning-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 72px; align-items: start;
+}
+
+.planning-note {
+  font-size: 15.5px; line-height: 1.7; color: rgba(255, 255, 255, 0.4);
+  margin-top: 24px; padding-left: 16px;
+  border-left: 3px solid var(--gold-500);
+}
+
+.planning-steps {
+  display: flex; flex-direction: column; gap: 0;
+  position: relative;
+}
+
+/* Vertical gold connector line */
+.planning-steps::before {
+  content: ''; position: absolute;
+  top: 28px; bottom: 28px; left: 23px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold-400), rgba(212, 173, 60, 0.15));
+}
+
+.planning-step {
+  display: flex; align-items: flex-start; gap: 24px;
+  padding: 24px 0;
+  position: relative;
+}
+
+.planning-step-number {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: rgba(212, 173, 60, 0.1);
+  border: 1.5px solid rgba(212, 173, 60, 0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800; color: var(--gold-400);
+  position: relative; z-index: 1;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.planning-step:hover .planning-step-number {
+  background: var(--gold-400);
+  border-color: var(--gold-400);
+  color: var(--green-900);
+  transform: scale(1.1);
+  box-shadow: 0 0 24px rgba(212, 173, 60, 0.3);
+}
+
+.planning-step-content {
+  padding-top: 10px;
+}
+
+.planning-step-content h3 {
+  font-size: 17px; font-weight: 700; color: white;
+  margin-bottom: 6px; letter-spacing: -0.3px;
+}
+
+.planning-step-content p {
+  font-size: 14.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .planning-layout { grid-template-columns: 1fr; gap: 48px; }
+}

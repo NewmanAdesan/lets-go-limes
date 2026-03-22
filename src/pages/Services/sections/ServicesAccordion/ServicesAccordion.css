@@ -1,0 +1,90 @@
+/* ===== SERVICES ACCORDION (CREAM) ===== */
+.services-section { background: var(--cream-light); }
+
+.services-layout {
+  display: grid; grid-template-columns: 1fr 1.15fr;
+  gap: 72px; align-items: start;
+}
+
+.services-text .section-desc { margin-bottom: 20px; }
+
+.services-note {
+  font-size: 15px; font-weight: 500; color: var(--text-medium);
+  font-style: italic; padding-left: 16px;
+  border-left: 3px solid var(--gold-400); margin-top: 28px;
+}
+
+/* Accordion */
+.svc-accordion { display: flex; flex-direction: column; }
+
+.svc-item {
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.svc-item:first-child { border-top: 1px solid var(--cream-dark); }
+
+.svc-trigger {
+  width: 100%; background: none; border: none;
+  padding: 24px 0; display: flex; align-items: center; gap: 18px;
+  cursor: pointer; text-align: left;
+  font-family: var(--font-body);
+  transition: all 0.3s;
+}
+
+.svc-trigger:hover { padding-left: 4px; }
+
+.svc-trigger-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: var(--green-50); border: 1px solid var(--green-100);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svc-trigger-icon svg { width: 22px; height: 22px; color: var(--green-500); transition: color 0.3s; }
+
+.svc-item.active .svc-trigger-icon {
+  background: var(--green-500); border-color: var(--green-500);
+}
+
+.svc-item.active .svc-trigger-icon svg { color: white; }
+
+.svc-trigger-text {
+  flex: 1; display: flex; align-items: center; justify-content: space-between;
+}
+
+.svc-trigger-text h3 {
+  font-size: 18px; font-weight: 700; color: var(--text-dark);
+  letter-spacing: -0.3px; transition: color 0.3s;
+}
+
+.svc-trigger:hover .svc-trigger-text h3 { color: var(--green-600); }
+.svc-item.active .svc-trigger-text h3 { color: var(--green-600); }
+
+.svc-trigger-arrow {
+  width: 20px; height: 20px; flex-shrink: 0;
+  color: var(--cream-dark);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svc-item.active .svc-trigger-arrow {
+  transform: rotate(180deg); color: var(--green-500);
+}
+
+.svc-content {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svc-content-inner {
+  padding: 0 0 28px 66px;
+}
+
+.svc-content-inner p {
+  font-size: 15.5px; line-height: 1.75; color: var(--text-grey);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .services-layout { grid-template-columns: 1fr; gap: 48px; }
+}

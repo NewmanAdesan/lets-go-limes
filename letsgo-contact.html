@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — LETS GO LIMES LTD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --cream: #FBF8F1;
+      --cream-light: #FEFCF7;
+      --cream-mid: #F3EDE0;
+      --cream-dark: #E8DFCD;
+      --text-dark: #1A2E23;
+      --text-medium: #3D5347;
+      --text-grey: #6B7F73;
+      --green-50: #EFF6F1;
+      --green-100: #D4E8DA;
+      --green-200: #A8D1B4;
+      --green-400: #4A9B6A;
+      --green-500: #2D7A4F;
+      --green-600: #1F5E3A;
+      --green-700: #1B4D30;
+      --green-800: #163D27;
+      --green-900: #1A2E23;
+      --gold-100: #FDF3DB;
+      --gold-200: #F5E0A8;
+      --gold-300: #E8C96D;
+      --gold-400: #D4AD3C;
+      --gold-500: #BF9A2E;
+      --gold-600: #A68425;
+      --gradient-hero: linear-gradient(170deg, #1A2E23 0%, #163D27 50%, #1B4D30 100%);
+      --gradient-green: linear-gradient(135deg, #2D7A4F 0%, #1F5E3A 50%, #1B4D30 100%);
+      --gradient-gold: linear-gradient(135deg, #D4AD3C 0%, #BF9A2E 100%);
+      --shadow-sm: 0 1px 3px rgba(26, 46, 35, 0.04), 0 1px 2px rgba(26, 46, 35, 0.06);
+      --shadow-md: 0 4px 16px rgba(26, 46, 35, 0.06), 0 2px 4px rgba(26, 46, 35, 0.04);
+      --shadow-lg: 0 12px 40px rgba(26, 46, 35, 0.08), 0 4px 12px rgba(26, 46, 35, 0.04);
+      --shadow-green: 0 8px 32px rgba(45, 122, 79, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --font-body: 'DM Sans', sans-serif;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: var(--font-body); color: var(--text-dark); background: var(--cream-light); overflow-x: hidden; line-height: 1.6; }
+    body.menu-open { overflow: hidden; }
+
+    /* ===== NAVIGATION ===== */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 48px; height: 72px; display: flex; align-items: center; justify-content: space-between; background: rgba(26, 46, 35, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.06); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .nav.scrolled { background: rgba(26, 46, 35, 0.95); box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 1001; }
+    .nav-logo-icon { width: 38px; height: 38px; background: var(--gradient-green); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .nav-logo-icon::after { content: ''; position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; background: var(--gold-400); border-radius: 50%; }
+    .nav-logo-icon span { color: white; font-weight: 800; font-size: 15px; font-family: var(--font-display); letter-spacing: -0.5px; }
+    .nav-logo-text { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: white; letter-spacing: -0.3px; }
+    .nav-logo-text span { color: var(--green-400); }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { text-decoration: none; color: rgba(255, 255, 255, 0.6); font-size: 14.5px; font-weight: 500; letter-spacing: -0.1px; transition: color 0.25s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--gold-400); border-radius: 1px; transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: white; }
+    .nav-links a.active::after { width: 100%; }
+
+    /* ===== MOBILE NAV ===== */
+    .nav-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; position: relative; z-index: 1001; border-radius: var(--radius-sm); transition: background 0.3s; }
+    .nav-toggle:hover { background: rgba(255, 255, 255, 0.08); }
+    .nav-toggle-lines { width: 22px; height: 16px; position: relative; }
+    .nav-toggle-lines span { display: block; position: absolute; left: 0; width: 100%; height: 2px; background: white; border-radius: 2px; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .nav-toggle-lines span:nth-child(1) { top: 0; }
+    .nav-toggle-lines span:nth-child(2) { top: 7px; width: 65%; }
+    .nav-toggle-lines span:nth-child(3) { top: 14px; }
+    .nav-toggle.active .nav-toggle-lines span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+    .nav-toggle.active .nav-toggle-lines span:nth-child(2) { opacity: 0; transform: translateX(12px); }
+    .nav-toggle.active .nav-toggle-lines span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+
+    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; pointer-events: none; }
+    .mobile-menu-backdrop { position: absolute; inset: 0; background: rgba(26, 46, 35, 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .mobile-menu-panel { position: absolute; top: 0; right: 0; width: 100%; max-width: 420px; height: 100%; background: var(--green-900); transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; overflow-y: auto; }
+    .mobile-menu.active { pointer-events: all; }
+    .mobile-menu.active .mobile-menu-backdrop { opacity: 1; }
+    .mobile-menu.active .mobile-menu-panel { transform: translateX(0); }
+    .mobile-menu-header { padding: 88px 36px 0; }
+    .mobile-menu-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-400); margin-bottom: 24px; }
+    .mobile-menu-nav { padding: 0 36px; list-style: none; display: flex; flex-direction: column; }
+    .mobile-menu-nav li { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .mobile-menu-nav li:last-child { border-bottom: none; }
+    .mobile-menu-nav a { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; text-decoration: none; font-size: 22px; font-weight: 600; color: rgba(255, 255, 255, 0.8); letter-spacing: -0.5px; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); opacity: 0; transform: translateX(40px); }
+    .mobile-menu.active .mobile-menu-nav a { opacity: 1; transform: translateX(0); }
+    .mobile-menu-nav li:nth-child(1) a { transition-delay: 0.15s; }
+    .mobile-menu-nav li:nth-child(2) a { transition-delay: 0.2s; }
+    .mobile-menu-nav li:nth-child(3) a { transition-delay: 0.25s; }
+    .mobile-menu-nav li:nth-child(4) a { transition-delay: 0.3s; }
+    .mobile-menu-nav a:hover { color: var(--gold-400); padding-left: 8px; }
+    .mobile-menu-nav a .mobile-link-arrow { width: 20px; height: 20px; color: rgba(255, 255, 255, 0.2); transition: all 0.3s; }
+    .mobile-menu-nav a:hover .mobile-link-arrow { color: var(--gold-400); transform: translateX(4px); }
+    .mobile-menu-nav a.active { color: var(--gold-400); }
+    .mobile-menu-footer { margin-top: auto; padding: 36px; border-top: 1px solid rgba(255, 255, 255, 0.06); opacity: 0; transform: translateY(20px); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s; }
+    .mobile-menu.active .mobile-menu-footer { opacity: 1; transform: translateY(0); }
+    .mobile-menu-footer p { font-size: 13px; color: rgba(255, 255, 255, 0.4); line-height: 1.6; }
+    .mobile-menu-footer p a { color: var(--gold-400); text-decoration: none; font-weight: 600; }
+
+    /* ===== PAGE HERO (DARK) ===== */
+    .page-hero { position: relative; padding: 160px 48px 88px; background: var(--gradient-hero); overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; top: -200px; right: -150px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(212, 173, 60, 0.06) 0%, transparent 60%); border-radius: 50%; pointer-events: none; }
+    .page-hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px); background-size: 64px 64px; pointer-events: none; }
+    .page-hero-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; text-align: center; }
+    .page-hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 100px; font-size: 13px; font-weight: 600; color: var(--gold-400); margin-bottom: 28px; opacity: 0; animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; }
+    .page-hero-badge-dot { width: 7px; height: 7px; background: var(--gold-400); border-radius: 50%; animation: pulse 2s ease infinite; }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(38px, 5vw, 58px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; color: white; margin-bottom: 20px; opacity: 0; animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
+    .page-hero h1 .accent { color: var(--gold-400); }
+    .page-hero-sub { font-size: clamp(16px, 1.8vw, 18px); line-height: 1.75; color: rgba(255, 255, 255, 0.5); max-width: 520px; margin: 0 auto; opacity: 0; animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards; }
+
+    /* ===== COMMON ===== */
+    .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green-500); margin-bottom: 16px; }
+    .section-label::before { content: ''; width: 20px; height: 2px; background: var(--gold-400); border-radius: 1px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(30px, 3.5vw, 42px); font-weight: 800; line-height: 1.2; letter-spacing: -0.8px; color: var(--text-dark); margin-bottom: 16px; }
+    .section-title .accent { color: var(--green-500); }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-section {
+      padding: 100px 48px 120px;
+      background: var(--cream-light);
+    }
+
+    .contact-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: start;
+    }
+
+    /* Left — checklist */
+    .contact-left .section-desc {
+      font-size: 17px; line-height: 1.75; color: var(--text-grey);
+      max-width: 480px; margin-bottom: 36px;
+    }
+
+    .contact-checklist {
+      display: flex; flex-direction: column; gap: 0;
+    }
+
+    .checklist-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--cream-mid);
+    }
+
+    .checklist-item:first-child { padding-top: 0; }
+    .checklist-item:last-child { border-bottom: none; }
+
+    .checklist-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--gold-100);
+      border: 1px solid var(--gold-200);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .checklist-item:hover .checklist-icon {
+      background: var(--gold-200); transform: scale(1.06);
+    }
+
+    .checklist-icon svg {
+      width: 18px; height: 18px; color: var(--gold-500);
+    }
+
+    .checklist-text h4 {
+      font-size: 15.5px; font-weight: 700; color: var(--text-dark);
+      letter-spacing: -0.2px; margin-bottom: 2px;
+    }
+
+    .checklist-text p {
+      font-size: 13.5px; color: var(--text-grey); line-height: 1.5;
+    }
+
+    .contact-closing {
+      margin-top: 32px;
+      font-size: 15px; line-height: 1.7; color: var(--text-grey);
+      font-style: italic; padding-left: 16px;
+      border-left: 3px solid var(--gold-400);
+    }
+
+    /* Right — contact card */
+    .contact-card {
+      background: var(--green-900);
+      border-radius: var(--radius-xl);
+      padding: 48px 40px;
+      position: relative; overflow: hidden;
+      position: sticky; top: 100px;
+    }
+
+    .contact-card::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(212, 173, 60, 0.1) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+
+    .contact-card::after {
+      content: ''; position: absolute; bottom: -60px; left: -60px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(45, 122, 79, 0.15) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+
+    .contact-card-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold-400);
+      margin-bottom: 24px;
+    }
+
+    .contact-card-title {
+      font-family: var(--font-display);
+      font-size: 26px; font-weight: 800; color: white;
+      letter-spacing: -0.5px; line-height: 1.25;
+      margin-bottom: 32px;
+    }
+
+    /* Contact actions */
+    .contact-actions {
+      display: flex; flex-direction: column; gap: 14px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    .contact-action {
+      display: flex; align-items: center; gap: 16px;
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .contact-action:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(212, 173, 60, 0.2);
+      transform: translateX(4px);
+    }
+
+    .contact-action-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(212, 173, 60, 0.1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .contact-action-icon svg {
+      width: 20px; height: 20px; color: var(--gold-400);
+    }
+
+    .contact-action-text {
+      display: flex; flex-direction: column;
+    }
+
+    .contact-action-text span:first-child {
+      font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.5px; text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .contact-action-text span:last-child {
+      font-size: 15.5px; font-weight: 600; color: var(--gold-400);
+      letter-spacing: -0.1px;
+    }
+
+    .contact-action:hover .contact-action-text span:last-child {
+      color: var(--gold-300);
+    }
+
+    /* Response note */
+    .contact-response {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 20px;
+      background: rgba(212, 173, 60, 0.08);
+      border-radius: var(--radius-md);
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    .contact-response-dots {
+      display: flex; gap: 5px; flex-shrink: 0;
+    }
+
+    .contact-response-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold-400);
+    }
+
+    .contact-response-dot:nth-child(1) { animation: dotPulse 1.5s ease 0s infinite; }
+    .contact-response-dot:nth-child(2) { opacity: 0.6; animation: dotPulse 1.5s ease 0.2s infinite; }
+    .contact-response-dot:nth-child(3) { opacity: 0.3; animation: dotPulse 1.5s ease 0.4s infinite; }
+
+    .contact-response span {
+      font-size: 13.5px; font-weight: 500; color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Company details */
+    .contact-legal {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+    }
+
+    .contact-legal p {
+      font-size: 13px; color: rgba(255, 255, 255, 0.3); line-height: 1.7;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer { background: var(--green-900); color: rgba(255, 255, 255, 0.5); padding: 64px 48px 32px; border-top: 1px solid rgba(255, 255, 255, 0.04); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .footer-brand p { font-size: 14px; line-height: 1.65; margin-top: 16px; max-width: 280px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; }
+    .footer-logo-icon { width: 32px; height: 32px; background: var(--gradient-green); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 13px; font-family: var(--font-display); position: relative; overflow: hidden; }
+    .footer-logo-icon::after { content: ''; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; background: var(--gold-400); border-radius: 50%; }
+    .footer-logo-text { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: white; }
+    .footer-logo-text span { color: var(--green-400); }
+    .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { text-decoration: none; color: rgba(255, 255, 255, 0.5); font-size: 14px; transition: color 0.25s; }
+    .footer-col a:hover { color: var(--gold-400); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; font-size: 13px; }
+    .footer-bottom a { color: rgba(255, 255, 255, 0.5); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold-400); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes dotPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); opacity: 1; } }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .nav { padding: 0 32px; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .mobile-menu { display: block; }
+      .contact-section { padding: 80px 32px 100px; }
+      .page-hero { padding: 140px 32px 72px; }
+    }
+
+    @media (max-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .contact-card { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 24px; }
+      .contact-section { padding: 64px 24px 80px; }
+      .page-hero { padding: 120px 24px 56px; }
+      .contact-card { padding: 36px 28px; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .mobile-menu-panel { max-width: 100%; }
+      .footer { padding: 48px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><span>LG</span></div>
+      <div class="nav-logo-text">LETS GO <span>LIMES</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Events &amp; Services</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <div class="nav-toggle-lines"><span></span><span></span><span></span></div>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-backdrop" id="menuBackdrop"></div>
+    <div class="mobile-menu-panel">
+      <div class="mobile-menu-header"><div class="mobile-menu-label">Navigation</div></div>
+      <ul class="mobile-menu-nav">
+        <li><a href="index.html">Home <svg class="mobile-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+        <li><a href="about.html">About <svg class="mobile-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+        <li><a href="services.html">Events &amp; Services <svg class="mobile-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+        <li><a href="contact.html" class="active">Contact <svg class="mobile-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <p>Event planning &amp; coordination across the UK.</p>
+        <p style="margin-top: 12px;"><a href="mailto:lglimes1528@gmail.com">lglimes1528@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-badge"><span class="page-hero-badge-dot"></span> Get In Touch</div>
+      <h1>Every great event starts with a <span class="accent">conversation</span></h1>
+      <p class="page-hero-sub">Tell us what you're planning. We'll take it from there.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="contact-inner">
+
+      <!-- Left — Checklist -->
+      <div class="contact-left reveal">
+        <div class="section-label">What To Include</div>
+        <h2 class="section-title">Tell us about <span class="accent">your event</span></h2>
+        <p class="contact-left section-desc">When you reach out, sharing a few details helps us understand your needs quickly so we can have a more useful first conversation.</p>
+
+        <div class="contact-checklist">
+          <div class="checklist-item">
+            <div class="checklist-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="checklist-text">
+              <h4>Event Type</h4>
+              <p>Wedding, corporate, school, community or other</p>
+            </div>
+          </div>
+          <div class="checklist-item">
+            <div class="checklist-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div class="checklist-text">
+              <h4>Approximate Date</h4>
+              <p>Even a rough timeframe helps us plan ahead</p>
+            </div>
+          </div>
+          <div class="checklist-item">
+            <div class="checklist-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="checklist-text">
+              <h4>Location</h4>
+              <p>City, venue or region if already decided</p>
+            </div>
+          </div>
+          <div class="checklist-item">
+            <div class="checklist-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="checklist-text">
+              <h4>Expected Guests</h4>
+              <p>A ballpark number is perfectly fine</p>
+            </div>
+          </div>
+          <div class="checklist-item">
+            <div class="checklist-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
+            <div class="checklist-text">
+              <h4>Support Needed</h4>
+              <p>Full planning, partial coordination or on-the-day help</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="contact-closing">Don't worry if you don't have all the details yet. We're happy to start with just an idea.</p>
+      </div>
+
+      <!-- Right — Contact Card -->
+      <div class="contact-card reveal reveal-delay-2">
+        <div class="contact-card-label">Reach Out</div>
+        <h3 class="contact-card-title">We'd love to hear about what you're planning.</h3>
+
+        <div class="contact-actions">
+          <a href="mailto:lglimes1528@gmail.com" class="contact-action">
+            <div class="contact-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div class="contact-action-text">
+              <span>Email</span>
+              <span>lglimes1528@gmail.com</span>
+            </div>
+          </a>
+          <a href="tel:+447418639356" class="contact-action">
+            <div class="contact-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div class="contact-action-text">
+              <span>Phone</span>
+              <span>+44 7418 639356</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="contact-response">
+          <div class="contact-response-dots">
+            <div class="contact-response-dot"></div>
+            <div class="contact-response-dot"></div>
+            <div class="contact-response-dot"></div>
+          </div>
+          <span>We respond as soon as possible</span>
+        </div>
+
+        <div class="contact-legal">
+          <p>LETS GO LIMES LTD<br>Company Number: 16499139</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-icon">LG</div>
+            <div class="footer-logo-text">LETS GO <span>LIMES</span></div>
+          </div>
+          <p>Event planning and coordination for weddings, corporate functions, schools and community celebrations across the UK.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Events &amp; Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <ul>
+            <li><a href="mailto:lglimes1528@gmail.com">lglimes1528@gmail.com</a></li>
+            <li><a href="tel:+447418639356">+44 7418 639356</a></li>
+            <li><a href="#">Company No. 16499139</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 LETS GO LIMES LTD. All rights reserved.</p>
+        <a href="mailto:lglimes1528@gmail.com">lglimes1528@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 20); });
+
+    const toggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const backdrop = document.getElementById('menuBackdrop');
+    const menuLinks = mobileMenu.querySelectorAll('a');
+
+    function openMenu() { toggle.classList.add('active'); mobileMenu.classList.add('active'); document.body.classList.add('menu-open'); }
+    function closeMenu() { toggle.classList.remove('active'); mobileMenu.classList.remove('active'); document.body.classList.remove('menu-open'); }
+
+    toggle.addEventListener('click', () => { mobileMenu.classList.contains('active') ? closeMenu() : openMenu(); });
+    backdrop.addEventListener('click', closeMenu);
+    menuLinks.forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileMenu.classList.contains('active')) closeMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1100 && mobileMenu.classList.contains('active')) closeMenu(); });
+  </script>
+</body>
+</html>
